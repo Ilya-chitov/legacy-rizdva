@@ -1,0 +1,61 @@
+<!doctype html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Legacy Різдва</title><style>
+:root{color-scheme:light;--bg:#e8f0f7;--fg:#112b45;--card:#fff;--a:#b3263e;--c:#112b45;--ct:#d7f2e3}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0d1f33;--fg:#e8f0f7;--card:#17304b;--a:#f06a7e;--c:#07131f}}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.5 system-ui,sans-serif}main{max-width:640px;margin:auto;padding:20px}
+h1{font:700 2rem Georgia,serif}pre{background:var(--c);color:var(--ct);padding:14px;border-radius:6px;white-space:pre-wrap;border-left:5px solid var(--a)}
+button,input{font:inherit;padding:11px 16px;border-radius:6px;border:2px solid var(--fg);background:var(--card);color:var(--fg);margin:4px 0}
+button{cursor:pointer}input{width:100%;box-sizing:border-box}#tm{font:700 1.6rem monospace;color:var(--a)}.code{font:700 1.5rem monospace;word-break:break-all}
+
+:root{color-scheme:dark;--bg:#0b1e3d;--fg:#f4f8ff;--card:#16365c;--a:#ffd36b;--c:#06142b}
+html{background:#0b1e3d}
+body{min-height:100vh;background:linear-gradient(#071330,#123a66 60%,#2d6a8f) fixed;color:var(--fg)}
+main{position:relative;z-index:2;margin:70px auto 190px;background:rgba(10,30,60,.9);border:1px solid #ffffff40;border-radius:18px;box-shadow:0 0 40px #9fd8ff40}
+h1{color:#ffe7a8;text-shadow:0 0 16px #ffb84d80}
+#ok,[data-t]{background:#b3263e;border-color:#ffd36b;color:#fff;font-weight:700}
+.deco{position:fixed;left:0;width:100%;pointer-events:none}
+#sky{top:0;height:100%;z-index:1}
+#land{bottom:0;height:250px;z-index:1}
+#gar{top:0;height:54px;z-index:3;display:flex;justify-content:space-around;border-top:3px solid #1f7a4d;overflow:hidden}
+#gar i{width:14px;height:22px;margin-top:6px;border-radius:50%;background:var(--l);box-shadow:0 0 14px 4px var(--l);animation:tw 1.8s infinite alternate}
+@keyframes tw{to{opacity:.45}}
+@media(prefers-reduced-motion:reduce){#gar i{animation:none}}
+</style></head><body><div id="gar" class="deco"></div><canvas id="sky" class="deco"></canvas><svg id="land" class="deco" viewBox="0 0 800 180" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg><main><div id="tm"></div><div id="app"></div></main><script>
+const Q=[{"t": "Код предків", "d": "Санта написав це у 1998-му, а Leonid як Technical advisor каже: «Не чіпай, воно працює». Що виведе скрипт у 2026 році?", "c": "last_delivery = 98\ncurrent_year = 26\nprint(current_year - last_delivery)", "h": "Роки зберігаються двома цифрами. Просто порахуй.", "a": [193427867]}, {"t": "Коментар Санти", "d": "У коді лишився загадковий коментар. Розшифруй слово.", "c": "// VQRZ\n// Юлій любив число 3", "h": "Шифр Цезаря: кожну літеру зсунь на 3 назад.", "a": [2090729932, 2126828268]}, {"t": "Порти оленів", "d": "Щоб відчинити гараж саней, додай стандартні порти трьох сервісів.", "c": "SSH + HTTPS + DNS = ?", "h": "SSH це 22.", "a": [193436387]}, {"t": "Три сервери", "d": "Подарунки лежать на одному із серверів A, B або C. Рівно один сервер каже правду. Де подарунки?", "c": "A: \"Подарунки на B\"\nB: \"Тут подарунків немає\"\nC: \"Подарунків немає на A\"", "h": "Перевір по черзі три варіанти й порахуй правдиві фрази.", "a": [177670, 178645]}, {"t": "Емодзі-стек", "d": "Назви три технології англійською, через пробіл.", "c": "1) 🔥🧱\n2) ☕📜\n3) 🐳📦", "h": "Захист мережі, мова фронтенду, контейнери.", "a": [2911793258, 1214042096]}, {"t": "Хто зніс асети?", "d": "Кирило (QA) виявив, що /assets порожня. Чиїми руками (під яким власним логіном) це зроблено? Введи логін.", "c": "22:55 elf_intern: chmod -R 777 /assets\n23:02 rudolf: ls /assets\n23:14 grinch: sudo rm -rf /assets  -> DENIED\n23:17 elf_intern: su rudolf\n23:19 rudolf: rm -rf /assets", "h": "Хто такий rudolf о 23:19 насправді?", "a": [2724574507, 1000648204, 2966471084]}, {"t": "Права на мішок", "d": "Щоб відкрити мішок із відновленими асетами, переведи права у вісімковий формат.", "c": "-rwxr-xr--", "h": "r=4, w=2, x=1. Три групи.", "a": [193438693]}, {"t": "Реліз-ноти від Санти", "d": "QA у відпустці, тож рахуйте баги самі. Скільки помилок у тексті?", "c": "Реліз 31 листопада о 25:00.\nОновлюємо гру з версії 3.0 до 2.9.\nЗнижка 120%.\nПодарунки отримають -5 дітей.", "h": "Перевір кожне число.", "a": [177626]}, {"t": "Секретний пароль команди", "d": "Візьми перші літери прізвищ латиницею у такому порядку й склади слово.", "c": "Data Engineer\nQA\nUnity Tech Lead\nData Engineer", "h": "Daria, Kyrylo, Ivan і ще раз Daria.", "a": [2090767087, 2126864616]}, {"t": "Фінальний деплой", "d": "Переведи з двійкової системи рік, у який ми деплоїмось.", "c": "11111101011", "h": "Це наступний рік.", "a": [2088324432]}],P=["Daria","Ivan","Yurii","Kyrylo","Leonid","Anton","Yevhen","Oleksandr Y.","Mykhailo","Oleksandr R."],K="legacy-xmas-2";
+let S=null;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const H=s=>{let x=5381;for(const c of s)x=(Math.imul(x,33)+c.codePointAt(0))>>>0;return x};
+const E=t=>t.replace(/[&<>"]/g,c=>"&#"+c.charCodeAt(0)+";");
+const split=w=>{let r=H(w.trim().toLowerCase())||1;const a=[...P];for(let i=a.length-1;i>0;i--){r^=r<<13;r>>>=0;r^=r>>>17;r^=r<<5;r>>>=0;const j=r%(i+1);[a[i],a[j]]=[a[j],a[i]]}return[a.slice(0,5),a.slice(5)]};
+const sec=()=>Math.floor(((S.end||Date.now())-S.start)/1000)+S.hints.length*120;
+const f=n=>String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0");
+const app=document.getElementById("app"),tm=document.getElementById("tm");
+function tick(){tm.textContent=S?"⏱ "+f(sec())+(S.hints.length?" (зі штрафами)":""):""}
+function draw(){tick();
+if(!S){app.innerHTML=`<h1>Legacy Різдва: реліз опівночі</h1><p>Знайдено код Санти 1998 року без документації. Асети зникли, баги ожили, QA у відпустці. Пройдіть 10 етапів і врятуйте реліз.</p><p>Кожна підказка додає 2 хвилини.</p><p>1. Введіть слово жеребкування від ведучого:</p><input id="w" placeholder="Слово жеребкування" autocomplete="off"><div id="teams"></div>`;
+const w=document.getElementById("w"),box=document.getElementById("teams");
+w.oninput=()=>{if(!w.value.trim()){box.innerHTML="";return}const t=split(w.value);
+box.innerHTML=t.map((m,i)=>`<p><b>Команда ${i+1}:</b> ${m.join(", ")}</p>`).join("")+`<p>2. Придумайте назву команди:</p><input id="nm" maxlength="40" placeholder="Назва вашої команди" autocomplete="off"><p>3. Капітан обирає свою команду (стартує таймер):</p><button data-t="0">Ми команда 1</button> <button data-t="1">Ми команда 2</button><p id="er" role="status"></p>`;
+box.querySelectorAll("[data-t]").forEach(x=>x.onclick=()=>{const n=document.getElementById("nm").value.trim();if(!n){document.getElementById("er").textContent="Спочатку придумайте назву команди.";return}S={team:+x.dataset.t,name:n,n:0,hints:[],start:Date.now()};save();draw()})};return}
+if(S.n>=Q.length){const s=sec(),code=`XMAS-${S.team?"B":"A"}-${s}-${S.hints.length}-${(s*7+S.hints.length*13+S.team)%97}`;
+app.innerHTML=`<h1>Реліз задеплоєно! 🎄</h1><p>Команда «${E(S.name)}», ваш час: ${f(s)}, підказок: ${S.hints.length}.</p><p>Надішліть ведучому цей код:</p><p class="code">${code}</p>`;return}
+const q=Q[S.n],used=S.hints.includes(S.n);
+app.innerHTML=`<p>Етап ${S.n+1} з ${Q.length}</p><h1>${q.t}</h1><p>${q.d}</p><pre></pre><input id="in" placeholder="Ваша відповідь" autocomplete="off"><button id="ok">Перевірити</button> <button id="hb">Підказка (+2 хв)</button><p id="msg" role="status">${used?"💡 "+q.h:""}</p>`;
+app.querySelector("pre").textContent=q.c;const i=document.getElementById("in"),m=document.getElementById("msg");
+const check=()=>{const v=i.value.trim().toLowerCase().replace(/[\s,]+/g," ");if(q.a.includes(H(v))){S.n++;if(S.n>=Q.length)S.end=Date.now();save();draw()}else m.textContent="Білд впав. Спробуйте ще раз."};
+document.getElementById("ok").onclick=check;i.onkeydown=e=>{if(e.key=="Enter")check()};
+document.getElementById("hb").onclick=()=>{if(!S.hints.includes(S.n)){S.hints.push(S.n);save()}m.textContent="💡 "+q.h;tick()}}
+draw();setInterval(()=>S&&tick(),1000);
+</script><script>
+(()=>{const g=document.getElementById("gar"),C=["#ff5a6e","#ffd36b","#5ee6a0","#6cc7ff"];
+for(let i=0;i<Math.max(10,innerWidth/55);i++){const b=document.createElement("i");b.style.setProperty("--l",C[i%4]);b.style.animationDelay=(i%4)*.35+"s";g.appendChild(b)}
+let h='<circle cx="560" cy="55" r="22" fill="#fff2c4"/><path d="M0 135Q200 95 420 135T800 120V180H0Z" fill="#cfe4f5"/>';
+[[40,1],[105,.7],[170,.5],[610,.6],[690,1],[755,.75]].forEach(([x,k])=>{h+=`<g transform="translate(${x} 150) scale(${k})"><rect x="-6" y="-8" width="12" height="16" fill="#5a3b25"/><path d="M0-120L28-75H14L40-40H22L50-5H-50L-22-40H-40L-14-75H-28Z" fill="#14593f"/><path d="M0-120L16-94L6-98L0-90L-7-98L-16-94Z" fill="#fff"/><circle cy="-124" r="5" fill="#ffd36b"/><circle cx="-12" cy="-55" r="4" fill="#ff5a6e"/><circle cx="16" cy="-25" r="4" fill="#ffd36b"/><circle cx="-24" cy="-18" r="4" fill="#6cc7ff"/></g>`});
+h+='<path d="M0 165Q250 140 500 165T800 155V180H0Z" fill="#f4f9ff"/>';
+document.getElementById("land").innerHTML=h;
+const c=document.getElementById("sky"),x=c.getContext("2d");
+const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const F=Array.from({length:130},()=>({x:Math.random(),y:Math.random(),r:Math.random()*2.6+.8,v:Math.random()*.0012+.0005}));
+const size=()=>{c.width=innerWidth;c.height=innerHeight};
+const paint=()=>{x.clearRect(0,0,c.width,c.height);x.fillStyle="#ffffffcc";for(const f of F){if(!still){f.y=(f.y+f.v)%1;f.x=(f.x+Math.sin(f.y*20)*.0002+1)%1}x.beginPath();x.arc(f.x*c.width,f.y*c.height,f.r,0,7);x.fill()}if(!still)requestAnimationFrame(paint)};
+size();addEventListener("resize",()=>{size();if(still)paint()});paint()})();
+</script></body></html>
